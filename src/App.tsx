@@ -18,7 +18,7 @@ import { Education } from "./components/Education";
 import { Certifications } from "./components/Certifications";
 import { Awards } from "./components/Awards";
 import { Contact } from "./components/Contact";
-import { usePageViewTracker } from "./hooks/useAnalytics";
+import { usePageViewTracker, useSectionViews } from "./hooks/useAnalytics";
 import { useSpotlight } from "./hooks/useSpotlight";
 import { SceneBoundary } from "./components/three/SceneBoundary";
 
@@ -41,6 +41,7 @@ function Portfolio() {
   const [loading, setLoading] = useState(true);
 
   usePageViewTracker();
+  useSectionViews(!loading);
   useSpotlight();
 
   /* Lenis smooth scrolling */

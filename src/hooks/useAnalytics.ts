@@ -1,5 +1,5 @@
-import { useEffect, useRef, useCallback } from "react";
-import { collection, addDoc, query, where, getDocs, orderBy, limit, Timestamp } from "firebase/firestore";
+import { useEffect, useRef } from "react";
+import { collection, addDoc, query, where, getDocs, getCountFromServer, orderBy, limit, Timestamp } from "firebase/firestore";
 import { db } from "../lib/firebase";
 
 /* ------------------------------------------------------------------ types */
@@ -26,6 +26,9 @@ export interface AnalyticsSummary {
   browsers: Record<string, number>;
   referrers: Record<string, number>;
   recentEvents: AnalyticsEvent[];
+  dailyViews: Record<string, number>;
+  hourlyViews: number[];
+  weekdayViews: number[];
 }
 
 const COLLECTION = "analytics";
@@ -77,34 +80,57 @@ export function usePageViewTracker() {
 }
 
 /* ------------------------------------------------- section view tracker */
-export function useSectionViewTracker(sectionId: string) {
-  const tracked = useRef(false);
+export const TRACKED_SECTIONS: { id: string; label: string }[] = [
+  { id: "home", label: "Hero" },
+  { id: "about", label: "Story" },
+  { id: "experience", label: "Journey" },
+  { id: "work", label: "Case Studies" },
+  { id: "artifacts", label: "Artifacts" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "certifications", label: "Certifications" },
+  { id: "awards", label: "Awards" },
+  { id: "contact", label: "Contact" },
+];
 
-  const ref = useCallback(
-    (el: HTMLElement | null) => {
-      if (!el || tracked.current) return;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting && !tracked.current) {
-            tracked.current = true;
-            trackEvent({ type: "section_view", section: sectionId });
-            observer.disconnect();
-          }
-        },
-        { threshold: 0.3 }
-      );
-      observer.observe(el);
-    },
-    [sectionId]
-  );
+/** Records each section once per visit, when it reaches the middle of the screen. */
+export function useSectionViews(active: boolean) {
+  const seen = useRef(new Set<string>());
 
-  return ref;
+  useEffect(() => {
+    if (!active) return;
+    // A middle-of-screen band works for sections of any height; a visibility
+    // ratio would never be reached by sections much taller than the screen.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = entry.target.id;
+          if (!entry.isIntersecting || seen.current.has(id)) continue;
+          seen.current.add(id);
+          observer.unobserve(entry.target);
+          trackEvent({ type: "section_view", section: id });
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" }
+    );
+    for (const { id } of TRACKED_SECTIONS) {
+      const el = document.getElementById(id);
+      if (el && !seen.current.has(id)) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [active]);
+}
+
+export function dayKey(d: Date) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
 /* ----------------------------------------------- fetch analytics summary */
 export async function fetchAnalyticsSummary(): Promise<AnalyticsSummary> {
   const col = collection(db, COLLECTION);
-  const snap = await getDocs(query(col, orderBy("timestamp", "desc"), limit(5000)));
+  const snap = await getDocs(query(col, orderBy("timestamp", "desc"), limit(10000)));
+  // counted on the server so the total stays right beyond the 10,000 newest events
+  const total = await getCountFromServer(query(col, where("type", "==", "pageview")));
 
   const now = new Date();
   const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -122,6 +148,9 @@ export async function fetchAnalyticsSummary(): Promise<AnalyticsSummary> {
     browsers: {},
     referrers: {},
     recentEvents: [],
+    dailyViews: {},
+    hourlyViews: Array(24).fill(0),
+    weekdayViews: Array(7).fill(0),
   };
 
   snap.forEach((doc) => {
@@ -130,6 +159,10 @@ export async function fetchAnalyticsSummary(): Promise<AnalyticsSummary> {
 
     if (data.type === "pageview") {
       summary.totalPageViews++;
+      const day = dayKey(ts);
+      summary.dailyViews[day] = (summary.dailyViews[day] || 0) + 1;
+      summary.hourlyViews[ts.getHours()]++;
+      summary.weekdayViews[ts.getDay()]++;
       if (ts >= startOfDay) summary.todayPageViews++;
       if (ts >= startOfWeek) summary.weekPageViews++;
       if (ts >= startOfMonth) summary.monthPageViews++;
@@ -157,5 +190,6 @@ export async function fetchAnalyticsSummary(): Promise<AnalyticsSummary> {
     }
   });
 
+  summary.totalPageViews = total.data().count;
   return summary;
 }
