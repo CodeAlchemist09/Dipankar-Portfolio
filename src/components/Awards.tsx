@@ -9,7 +9,7 @@ export function Awards() {
   const { awards } = content;
 
   return (
-    <section id="awards" className="relative border-t border-white/[0.05] bg-ink2 py-24 sm:py-32">
+    <section id="awards" className="relative border-t border-white/[0.05] bg-ink2/55 py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <SectionHeading
           index="08"
@@ -26,7 +26,7 @@ export function Awards() {
             const Icon = ICONS[a.icon] ?? Trophy;
             return (
               <Reveal key={a.title} delay={0.05 * i}>
-                <div className="group flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-panel p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold/25">
+                <div className="spot group flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-panel p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold/25">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold/25 bg-gold/[0.08] text-gold transition-all duration-500 group-hover:bg-gold group-hover:text-ink">
                     <Icon size={17} />
                   </span>

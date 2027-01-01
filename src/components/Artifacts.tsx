@@ -28,7 +28,7 @@ export function Artifacts() {
   const { artifacts } = content;
 
   return (
-    <section id="artifacts" className="relative border-t border-white/[0.05] bg-ink2 py-24 sm:py-32">
+    <section id="artifacts" className="relative border-t border-white/[0.05] bg-ink2/55 py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <SectionHeading
           index="04"
@@ -56,7 +56,7 @@ export function Artifacts() {
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.7, delay: 0.04 * (i % 3), ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <article className="group flex h-full flex-col rounded-2xl border border-white/10 bg-panel p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold/25">
+                  <article className="spot group flex h-full flex-col rounded-2xl border border-white/10 bg-panel p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold/25">
                     <div className="flex items-center justify-between">
                       <span className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] ${T.cls}`}>
                         <Icon size={11} />

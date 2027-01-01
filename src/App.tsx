@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import Lenis from "lenis";
 
 import { ContentProvider } from "./hooks/useFirestoreContent";
@@ -18,17 +18,34 @@ import { Education } from "./components/Education";
 import { Certifications } from "./components/Certifications";
 import { Awards } from "./components/Awards";
 import { Contact } from "./components/Contact";
-import { AdminApp } from "./components/admin/AdminApp";
 import { usePageViewTracker } from "./hooks/useAnalytics";
+import { useSpotlight } from "./hooks/useSpotlight";
+import { SceneBoundary } from "./components/three/SceneBoundary";
+
+const Backdrop = lazy(() => import("./components/three/Backdrop"));
+const AdminApp = lazy(() => import("./components/admin/AdminApp").then((m) => ({ default: m.AdminApp })));
+
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="fixed inset-x-0 top-0 z-[81] h-0.5 origin-left bg-gradient-to-r from-gold2 via-gold to-cool"
+      style={{ scaleX }}
+    />
+  );
+}
 
 function Portfolio() {
   const [loading, setLoading] = useState(true);
 
   usePageViewTracker();
+  useSpotlight();
 
   /* Lenis smooth scrolling */
   useEffect(() => {
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    const lenis = new Lenis({ lerp: 0.095, smoothWheel: true });
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     let raf = requestAnimationFrame(function loop(time) {
       lenis.raf(time);
@@ -51,12 +68,19 @@ function Portfolio() {
   const finish = useCallback(() => setLoading(false), []);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="grain min-h-screen bg-ink text-cream">
+      <SceneBoundary>
+        <Suspense fallback={null}>
+          <Backdrop ready={!loading} />
+        </Suspense>
+      </SceneBoundary>
+      <ScrollProgress />
       <Cursor />
       <AnimatePresence>{loading && <Preloader onFinish={finish} />}</AnimatePresence>
 
       <Nav />
-      <main>
+      <main className="relative z-10">
         <Hero ready={!loading} />
         <Marquee />
         <Profile />
@@ -70,6 +94,7 @@ function Portfolio() {
         <Contact />
       </main>
     </div>
+    </MotionConfig>
   );
 }
 
@@ -78,7 +103,7 @@ export default function App() {
     <ContentProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/admin/*" element={<AdminApp />} />
+          <Route path="/admin/*" element={<Suspense fallback={<div className="min-h-screen bg-ink" />}><AdminApp /></Suspense>} />
           <Route path="*" element={<Portfolio />} />
         </Routes>
       </BrowserRouter>

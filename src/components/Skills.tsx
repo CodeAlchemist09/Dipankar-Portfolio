@@ -27,7 +27,7 @@ export function Skills() {
             const Icon = ICONS[g.icon] ?? Compass;
             return (
               <Reveal key={g.title} delay={0.07 * i}>
-                <div className="group h-full rounded-2xl border border-white/10 bg-panel p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold/25">
+                <div className="spot group h-full rounded-2xl border border-white/10 bg-panel p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold/25">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/25 bg-gold/[0.08] text-gold transition-all duration-500 group-hover:bg-gold group-hover:text-ink">
                     <Icon size={18} />
                   </div>
@@ -64,7 +64,7 @@ export function Skills() {
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {mlBuilds.map((m, i) => (
             <Reveal key={m.title} delay={0.06 * i}>
-              <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-panel2 to-panel p-6 transition-all duration-500 hover:border-gold/25">
+              <div className="spot group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-panel2 to-panel p-6 transition-all duration-500 hover:border-gold/25">
                 <p className="font-display text-3xl font-light text-gold-grad">{m.metric}</p>
                 <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-mute">{m.metricLabel}</p>
                 <h4 className="mt-4 text-[14px] font-medium text-cream">{m.title}</h4>

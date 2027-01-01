@@ -37,7 +37,7 @@ export function Nav() {
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.9, delay: 2.1, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.9, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
           "fixed inset-x-0 top-0 z-[80] transition-all duration-500",
           scrolled ? "border-b border-white/[0.06] bg-ink/80 backdrop-blur-xl" : "bg-transparent"
@@ -56,11 +56,11 @@ export function Nav() {
             </span>
             <span className="hidden text-left sm:block">
               <span className="block text-[13px] font-medium leading-tight tracking-wide text-cream">{profile.name}</span>
-              <span className="block font-mono text-[9px] uppercase leading-tight tracking-[0.22em] text-mute">{profile.role}</span>
+              <span className="block max-w-[260px] truncate font-mono text-[9px] uppercase leading-tight tracking-[0.22em] text-mute">{profile.role}</span>
             </span>
           </button>
 
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-7 xl:flex">
             {LINKS.map((l) => (
               <button
                 key={l.id}
@@ -75,24 +75,24 @@ export function Nav() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <span className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 md:flex">
+            <span className="hidden items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 md:flex xl:hidden 2xl:flex">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-gold animate-ping-soft" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold" />
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">{profile.availability}</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute max-w-[200px] truncate">{profile.availability}</span>
             </span>
             <button
               onClick={() => go("#contact")}
               data-cursor
-              className="hidden cursor-pointer items-center gap-1.5 rounded-full bg-gold px-4.5 py-2 text-[12.5px] font-semibold text-ink transition-all hover:bg-gold2 hover:shadow-[0_0_30px_-6px_rgba(233,162,59,0.6)] sm:flex"
+              className="hidden cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-4.5 py-2 text-[12.5px] font-semibold text-ink transition-all hover:bg-gold2 hover:shadow-[0_0_30px_-6px_rgba(233,162,59,0.6)] sm:flex"
             >
               Let's talk <ArrowUpRight size={14} />
             </button>
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-white/10 text-cream lg:hidden"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-white/10 text-cream xl:hidden"
             >
               <Menu size={16} />
             </button>

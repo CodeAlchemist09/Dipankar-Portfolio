@@ -30,7 +30,7 @@ function Card({ cs, wide, onOpen, delay }: { cs: CaseStudy; wide?: boolean; onOp
         onClick={onOpen}
         data-cursor
         className={cn(
-          "group cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-panel transition-colors duration-500 hover:border-gold/30",
+          "spot group cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-panel transition-colors duration-500 hover:border-gold/30",
           wide && "lg:grid lg:grid-cols-2"
         )}
       >

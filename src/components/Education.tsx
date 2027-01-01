@@ -7,7 +7,7 @@ export function Education() {
   const { education } = content;
 
   return (
-    <section id="education" className="relative border-t border-white/[0.05] bg-ink2 py-24 sm:py-32">
+    <section id="education" className="relative border-t border-white/[0.05] bg-ink2/55 py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <SectionHeading
           index="06"
@@ -23,7 +23,7 @@ export function Education() {
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {education.map((ed, i) => (
             <Reveal key={ed.id} delay={0.08 * i} className={i === 0 ? "lg:col-span-2" : ""}>
-              <article className="group flex h-full flex-col rounded-3xl border border-white/10 bg-panel p-7 transition-all duration-500 hover:border-gold/25 sm:p-9">
+              <article className="spot group flex h-full flex-col rounded-3xl border border-white/10 bg-panel p-7 transition-all duration-500 hover:border-gold/25 sm:p-9">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-gold/25 bg-panel2 font-display text-lg italic text-gold">
                     {ed.monogram}

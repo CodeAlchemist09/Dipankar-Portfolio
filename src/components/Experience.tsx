@@ -7,7 +7,7 @@ export function Experience() {
   const { experiences } = content;
 
   return (
-    <section id="experience" className="relative border-t border-white/[0.05] bg-ink2 py-24 sm:py-32">
+    <section id="experience" className="relative border-t border-white/[0.05] bg-ink2/55 py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-14 lg:grid-cols-12">
           {/* sticky heading */}

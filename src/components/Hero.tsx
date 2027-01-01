@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Mail, FileText } from "lucide-react";
-import HeroScene from "./three/HeroScene";
 import { CountUp, EASE } from "./ui";
 import { useContent } from "../hooks/useFirestoreContent";
 import { scrollToId } from "../lib/scroll";
@@ -15,8 +14,8 @@ function Line({ text, ready, delay, italic }: { text: string; ready: boolean; de
         <span key={i} className="inline-block overflow-hidden pb-[0.09em] -mb-[0.09em] align-bottom">
           <motion.span
             className={`inline-block will-change-transform ${italic ? "italic text-gold-grad" : ""}`}
-            initial={{ y: "112%", rotate: 2.5 }}
-            animate={ready ? { y: "0%", rotate: 0 } : {}}
+            initial={{ y: "112%", rotate: 2.5, filter: "blur(10px)" }}
+            animate={ready ? { y: "0%", rotate: 0, filter: "blur(0px)" } : {}}
             transition={{ duration: 1, delay: delay + i * 0.055, ease: EASE }}
           >
             {w}
@@ -34,18 +33,8 @@ export function Hero({ ready }: { ready: boolean }) {
 
   return (
     <section id="home" className="relative flex min-h-[100svh] flex-col overflow-hidden">
-      {/* 3D backdrop */}
-      <motion.div
-        className="absolute inset-0"
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 1 } : {}}
-        transition={{ duration: 1.8, delay: 0.2 }}
-      >
-        <HeroScene />
-      </motion.div>
-      {/* readability gradients */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_10%,transparent_40%,rgba(7,7,10,0.55)_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink to-transparent" />
+      {/* keeps the headline readable over the moving backdrop */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/30 to-transparent" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 pt-32 sm:px-8 lg:px-12 lg:pt-36">
         {/* status */}
@@ -137,7 +126,7 @@ export function Hero({ ready }: { ready: boolean }) {
               }`}
             >
               <div className="font-display text-3xl font-light text-cream sm:text-4xl">
-                <CountUp value={s.value} decimals={s.decimals} suffix={s.suffix} />
+                <CountUp value={s.value} decimals={Number.isInteger(s.value) ? 0 : s.decimals || 1} suffix={s.suffix} />
                 <span className="text-gold">.</span>
               </div>
               <p className="mt-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-mute">{s.label}</p>
@@ -152,7 +141,7 @@ export function Hero({ ready }: { ready: boolean }) {
         initial={{ opacity: 0 }}
         animate={ready ? { opacity: 1 } : {}}
         transition={{ delay: 2.6, duration: 1 }}
-        className="pointer-events-none absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2.5 md:flex"
+        className="pointer-events-none absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2.5 [@media(min-width:768px)_and_(min-height:960px)]:flex"
       >
         <span className="font-mono text-[9px] uppercase tracking-[0.35em] text-mute">Scroll</span>
         <div className="h-9 w-px overflow-hidden bg-white/10">
@@ -164,17 +153,6 @@ export function Hero({ ready }: { ready: boolean }) {
         </div>
       </motion.div>
 
-      {/* side annotation */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 1 } : {}}
-        transition={{ delay: 2.4, duration: 1 }}
-        className="pointer-events-none absolute right-8 top-1/2 z-10 hidden -translate-y-1/2 rotate-90 xl:block"
-      >
-        <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.5em] text-mute/50">
-          {profile.location} — 2026
-        </span>
-      </motion.div>
     </section>
   );
 }

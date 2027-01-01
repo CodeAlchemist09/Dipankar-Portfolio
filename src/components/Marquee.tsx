@@ -5,7 +5,7 @@ export function Marquee() {
   const { content } = useContent();
   const row = [...content.marqueeItems, ...content.marqueeItems];
   return (
-    <section className="relative overflow-hidden border-y border-white/[0.06] bg-ink2 py-6">
+    <section className="relative overflow-hidden border-y border-white/[0.06] bg-ink2/50 py-6 backdrop-blur-md">
       <div className="mask-fade-x overflow-hidden">
         <div className="flex w-max animate-marquee items-center gap-10 pr-10">
           {row.map((item, i) => (

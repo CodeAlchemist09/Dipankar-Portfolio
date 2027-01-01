@@ -7,14 +7,14 @@ export function Preloader({ onFinish }: { onFinish: () => void }) {
 
   useEffect(() => {
     const t0 = performance.now();
-    const D = 1500;
+    const D = 900;
     let raf = 0;
     const tick = (t: number) => {
       const p = Math.min(1, (t - t0) / D);
       const eased = 1 - Math.pow(1 - p, 3);
       setCount(Math.round(eased * 100));
       if (p < 1) raf = requestAnimationFrame(tick);
-      else setTimeout(onFinish, 350);
+      else setTimeout(onFinish, 200);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -32,7 +32,7 @@ export function Preloader({ onFinish }: { onFinish: () => void }) {
           transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
           className="text-center font-mono text-[11px] uppercase tracking-[0.4em] text-gold"
         >
-          Portfolio · 2026
+          Portfolio · {new Date().getFullYear()}
         </motion.p>
       </div>
       <div className="mt-4 overflow-hidden">

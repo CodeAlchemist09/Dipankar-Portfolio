@@ -63,7 +63,7 @@ export function Certifications() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex items-center gap-5 rounded-2xl border border-white/10 bg-panel p-5 transition-colors duration-400 hover:border-gold/25"
+                className="spot group flex items-center gap-5 rounded-2xl border border-white/10 bg-panel p-5 transition-colors duration-400 hover:border-gold/25"
               >
                 {/* credential visual / monogram */}
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-panel2">
