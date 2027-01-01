@@ -89,7 +89,7 @@ export function AdminLayout() {
   }, []);
 
   return (
-    <div className="flex min-h-screen bg-ink text-cream">
+    <div className="flex h-dvh overflow-hidden bg-ink text-cream">
       {/* ─── sidebar (desktop) ─── */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-white/[0.06] bg-panel lg:flex">
         <div className="flex items-center gap-3 border-b border-white/[0.06] px-5 py-5">
@@ -192,7 +192,7 @@ export function AdminLayout() {
       )}
 
       {/* ─── main content ─── */}
-      <main className="flex-1 overflow-y-auto pt-14 lg:pt-0">
+      <main key={section} className="min-w-0 flex-1 overflow-y-auto pt-14 lg:pt-0">
         {seeding && (
           <div className="border-b border-gold/20 bg-gold/[0.06] px-6 py-3">
             <p className="text-[13px] text-gold">⏳ Initializing Firestore with your portfolio data…</p>

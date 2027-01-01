@@ -4,7 +4,7 @@ import { Save, Loader2 } from "lucide-react";
 /* ─── Section header ─── */
 export function AdminSectionHeader({ title, description }: { title: string; description: string }) {
   return (
-    <div className="mb-8">
+    <div className="sticky top-0 z-20 -mx-5 -mt-8 mb-8 border-b border-white/[0.06] bg-ink/95 px-5 pb-5 pt-8 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:-mt-12">
       <h1 className="font-display text-3xl font-light text-cream">{title}</h1>
       <p className="mt-2 text-[14px] text-mute">{description}</p>
     </div>
