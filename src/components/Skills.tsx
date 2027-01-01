@@ -16,10 +16,10 @@ export function Skills() {
           eyebrow="Toolkit"
           title={
             <>
-              One brain, <span className="italic text-gold-grad">four toolboxes.</span>
+              What I bring to a <span className="italic text-gold-grad">product team.</span>
             </>
           }
-          blurb="The unusual PM combination: I can sit with users, argue with data, build the thing myself, and sell it to a stranger — then do it again next week."
+          blurb="I can talk to users, read the data, build a first version and explain it to a founder or a client."
         />
 
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -49,14 +49,14 @@ export function Skills() {
             <div>
               <div className="flex items-center gap-3">
                 <span className="rule w-10" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-gold">Also built along the way</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-gold">Technical foundation</span>
               </div>
               <h3 className="mt-3 font-display text-2xl font-light text-cream sm:text-3xl">
-                ML systems, before product pulled me in.
+                Machine learning projects I've built.
               </h3>
             </div>
             <p className="max-w-sm text-[12.5px] leading-relaxed text-mute">
-              Proof I speak engineer fluently — which changes the quality of every technical tradeoff conversation I sit in.
+              Hands-on experience that helps me weigh technical trade-offs with engineers.
             </p>
           </div>
         </Reveal>

@@ -15,21 +15,21 @@ export function Experience() {
             <div className="lg:sticky lg:top-28">
               <SectionHeading
                 index="02"
-                eyebrow="The journey"
+                eyebrow="Experience"
                 title={
-                  <>
-                    A path that kept pulling toward <span className="italic text-gold-grad">product.</span>
-                  </>
-                }
-                blurb="Five chapters — an independent business, an analytics simulation, a solo SaaS, deep fieldwork, and a national hackathon. Each one made the direction clearer."
+            <>
+              From user problem to <span className="italic text-gold-grad">shipped product.</span>
+            </>
+          }
+                blurb="Founder's Office work, product leadership, my own ventures and field research: what I did in each, and what it taught me about product."
               />
               <Reveal delay={0.2}>
                 <div className="mt-8 hidden items-center gap-3 lg:flex">
                   <span className="font-display text-5xl font-light text-gold-grad">{String(experiences.length).padStart(2, "0")}</span>
                   <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-mute">
-                    roles that taught me
+                    roles and projects that
                     <br />
-                    what building means
+                    shaped how I work
                   </span>
                 </div>
               </Reveal>

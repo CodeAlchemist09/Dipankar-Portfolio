@@ -26,10 +26,10 @@ export function Certifications() {
           eyebrow="Credentials"
           title={
             <>
-              Certified, then <span className="italic text-gold-grad">battle-tested.</span>
+              Structured learning, <span className="italic text-gold-grad">put to use.</span>
             </>
           }
-          blurb="Formal credentials behind the practice."
+          blurb="Courses and certifications in product management, data and AI."
         />
 
         {/* filters */}

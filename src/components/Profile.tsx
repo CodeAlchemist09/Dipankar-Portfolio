@@ -23,10 +23,10 @@ export function Profile() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <SectionHeading
           index="01"
-          eyebrow="The story"
+          eyebrow="About me"
           title={
             <>
-              Started in ML. Stayed for the <span className="italic text-gold-grad">why.</span>
+              Builder by training. <span className="italic text-gold-grad">Product by choice.</span>
             </>
           }
         />

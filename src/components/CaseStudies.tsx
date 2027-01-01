@@ -92,10 +92,10 @@ export function CaseStudies() {
           eyebrow="Selected work"
           title={
             <>
-              Case studies, <span className="italic text-gold-grad">not just projects.</span>
+              Problems, decisions, <span className="italic text-gold-grad">outcomes.</span>
             </>
           }
-          blurb="Each one written the way I'd write them in a PM interview — the problem, the calls I made, what broke, and what it taught me."
+          blurb="A closer look at how I work: the problem, the calls I made and what came out of them."
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">

@@ -4,8 +4,13 @@ import { CountUp, EASE } from "./ui";
 import { useContent } from "../hooks/useFirestoreContent";
 import { scrollToId } from "../lib/scroll";
 
-const line1 = "Building AI products";
-const line2 = "that actually ship.";
+/* Splits the admin "Headline" into two lines; the last three words are set in gold. */
+function splitHeadline(headline: string) {
+  const words = headline.trim().split(/\s+/);
+  const cut = words.length > 3 ? words.length - 3 : Math.ceil(words.length / 2);
+  const accent = words.slice(cut).join(" ");
+  return [words.slice(0, cut).join(" "), !accent || /[.!?]$/.test(accent) ? accent : `${accent}.`];
+}
 
 function Line({ text, ready, delay, italic }: { text: string; ready: boolean; delay: number; italic?: boolean }) {
   return (
@@ -30,6 +35,7 @@ function Line({ text, ready, delay, italic }: { text: string; ready: boolean; de
 export function Hero({ ready }: { ready: boolean }) {
   const { content } = useContent();
   const { profile, heroStats } = content;
+  const [line1, line2] = splitHeadline(profile.headline);
 
   return (
     <section id="home" className="relative flex min-h-[100svh] flex-col overflow-hidden">

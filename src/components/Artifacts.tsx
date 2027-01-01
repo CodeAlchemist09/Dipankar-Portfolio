@@ -35,10 +35,10 @@ export function Artifacts() {
           eyebrow="PM artifacts & playbooks"
           title={
             <>
-              The <span className="italic text-gold-grad">paper trail</span> of product thinking.
+              How I think, <span className="italic text-gold-grad">on paper.</span>
             </>
           }
-          blurb="PRDs, teardowns, automations, dashboards, research instruments — the working documents behind the stories."
+          blurb="The working documents behind the work: requirements, research, automations and dashboards."
         />
 
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">

@@ -14,10 +14,10 @@ export function Education() {
           eyebrow="Education"
           title={
             <>
-              Systems-thinking, <span className="italic text-gold-grad">IIT-bred.</span>
+              Engineering roots at <span className="italic text-gold-grad">IIT Kharagpur.</span>
             </>
           }
-          blurb="An agricultural engineering degree at IIT taught me to reason about systems with messy inputs — weather, soil, human behavior, supply chains. Turns out products are the same kind of system."
+          blurb="A dual degree that trained me to work with messy real-world systems, where data is incomplete and people rarely behave as the model expects."
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">

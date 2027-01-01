@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { EASE } from "./ui";
+import { useContent } from "../hooks/useFirestoreContent";
 
 export function Preloader({ onFinish }: { onFinish: () => void }) {
   const [count, setCount] = useState(0);
+  const { content } = useContent();
 
   useEffect(() => {
     const t0 = performance.now();
@@ -52,7 +54,7 @@ export function Preloader({ onFinish }: { onFinish: () => void }) {
           transition={{ duration: 0.8, ease: EASE, delay: 0.38 }}
           className="text-center font-mono text-[10px] uppercase tracking-[0.3em] text-mute"
         >
-          Building AI products that actually ship
+          {content.profile.headline}
         </motion.p>
       </div>
 

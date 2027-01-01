@@ -21,7 +21,7 @@ export function Contact() {
             <div className="flex items-center justify-center gap-3">
               <span className="font-mono text-[11px] tracking-[0.25em] text-gold">09</span>
               <span className="rule w-14" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-mute">What's next</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-mute">Let's talk</span>
             </div>
           </Reveal>
 
@@ -93,7 +93,7 @@ export function Contact() {
               {profile.initials}
             </span>
             <span className="text-[12px] text-mute">
-              © {new Date().getFullYear()} {profile.name} — <span className="text-cream/70">built to keep growing</span>
+              © {new Date().getFullYear()} {profile.name} — <span className="text-cream/70">Product and Founder's Office roles</span>
             </span>
           </div>
           <button

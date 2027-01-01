@@ -16,7 +16,7 @@ export function Awards() {
           eyebrow="Honors & awards"
           title={
             <>
-              Recognition along <span className="italic text-gold-grad">the way.</span>
+              Recognition beyond <span className="italic text-gold-grad">the classroom.</span>
             </>
           }
         />
